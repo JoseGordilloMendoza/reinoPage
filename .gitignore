@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Configuración
+tsconfig.json
+.env
+.env.local
+node_modules/
+
