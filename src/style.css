@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-plus-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+  
+  --color-brand-primary: #795900;
+  --color-brand-primary-container: #d4a017;
+  --color-brand-background: #fcf9f4;
+  --color-brand-surface: #fcf9f4;
+  --color-brand-surface-low: #f6f3ee;
+  --color-brand-surface-lowest: #ffffff;
+  --color-brand-on-surface: #1c1c19;
+  --color-brand-on-surface-variant: #4f4634;
+  --color-brand-outline-variant: #d3c5ae;
+
+  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-float-delayed: float 5s ease-in-out 2.5s infinite;
+  --animate-zoom-subtle: zoom-subtle 20s linear infinite alternate;
+
+  @keyframes fade-in-up {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+  @keyframes zoom-subtle {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+  }
+}
+
+body {
+  font-family: var(--font-plus-jakarta);
+  @apply bg-brand-background text-brand-on-surface;
+}
+
+/* Transiciones Nativas de Vue Router */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-15px);
+}
