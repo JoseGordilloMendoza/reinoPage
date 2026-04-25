@@ -37,7 +37,7 @@
                 <h3 class="font-bold text-brand-on-surface text-lg mb-1">Dirección</h3>
                 <p class="text-brand-on-surface-variant leading-relaxed">Urb. Ciudad Municipal Mz. J.<br/>Lt 13, Cerro Colorado<br/>Arequipa, Perú</p>
                 <a
-                  href="https://maps.google.com/?q=Urb.+Ciudad+Municipal+Mz+J+Lt+13+Cerro+Colorado+Arequipa+Peru"
+                  href="https://maps.app.goo.gl/NhwaJeE9oQssqcgr6"
                   target="_blank"
                   class="inline-flex items-center gap-1.5 mt-3 text-brand-primary font-semibold text-sm hover:underline"
                 >
@@ -104,7 +104,7 @@
         <div class="lg:col-span-3">
           <div class="rounded-[1.5rem] overflow-hidden shadow-[0_20px_60px_-15px_rgba(121,89,0,0.12)] border border-brand-outline-variant/20 h-[500px] lg:h-full min-h-[400px]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3827.5!2d-71.5698!3d-16.3666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91424a5063f8e14b%3A0x1234567890!2sCerro+Colorado%2C+Arequipa!5e0!3m2!1ses!2spe!4v1234567890"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3828.980566511933!2d-71.5483033!3d-16.3239372!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x914249003c8a7abf%3A0x47371039e83998e1!2sREINO%20CHURCH!5e0!3m2!1ses!2spe!4v1777076953730!5m2!1ses!2spe"
               width="100%"
               height="100%"
               style="border:0; min-height: 400px;"
