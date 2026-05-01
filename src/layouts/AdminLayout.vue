@@ -20,6 +20,9 @@
         <router-link to="/admin/miembros" class="flex items-center px-4 py-3 rounded-[1rem] font-medium text-brand-on-surface-variant hover:bg-brand-surface-low hover:text-brand-primary transition-all duration-300" active-class="bg-brand-primary-container/20 text-brand-primary font-bold shadow-sm">
            Directorio CRM
         </router-link>
+        <router-link to="/admin/visitas" class="flex items-center px-4 py-3 rounded-[1rem] font-medium text-brand-on-surface-variant hover:bg-brand-surface-low hover:text-brand-primary transition-all duration-300" active-class="bg-brand-primary-container/20 text-brand-primary font-bold shadow-sm">
+           Solicitudes de Visita
+        </router-link>
       </div>
       <div class="p-4 border-t border-brand-outline-variant/20 space-y-2">
         <router-link to="/" class="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-brand-on-surface-variant hover:bg-brand-surface-low hover:text-brand-primary rounded-[1rem] transition-all duration-300">

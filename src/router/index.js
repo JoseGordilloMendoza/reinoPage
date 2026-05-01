@@ -25,7 +25,8 @@ const router = createRouter({
         { path: 'predicas', name: 'admin-predicas', component: () => import('../views/admin/SermonsManagerView.vue') },
         { path: 'eventos', name: 'admin-eventos', component: () => import('../views/admin/EventsManagerView.vue') },
         { path: 'oraciones', name: 'admin-oraciones', component: () => import('../views/admin/PrayerRequestsManagerView.vue') },
-        { path: 'miembros', name: 'admin-miembros', component: () => import('../views/admin/MembersManagerView.vue') }
+        { path: 'miembros', name: 'admin-miembros', component: () => import('../views/admin/MembersManagerView.vue') },
+        { path: 'visitas', name: 'admin-visitas', component: () => import('../views/admin/VisitRequestsView.vue') }
       ]
     },
     {
