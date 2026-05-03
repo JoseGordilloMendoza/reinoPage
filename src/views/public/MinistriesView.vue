@@ -106,7 +106,7 @@ const ministerios = ref([
     nombre: 'Infantil',
     tag: 'Generaciones',
     descripcion: 'Formando a las nuevas generaciones con principios bíblicos en un ambiente seguro, divertido y lleno de amor.',
-    imagen: 'https://scontent.faqp7-1.fna.fbcdn.net/v/t39.30808-6/605284485_1185338720446787_4036835848846698691_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeG_FtR7MOjxAROijwBRbYPkf-_YkvaZOHd_79iS9pk4d2_MBzKx4GcM6D46DEnoa9aqLVWHWKVTKaNDm7VNYtWu&_nc_ohc=poYYEOKQMkgQ7kNvwGJ1KFI&_nc_oc=AdrCXMOKf0Uj1BP_zU3HP2b5Rrj4bPKObV4rVOwQH4eljRkbjSD-oc1Gakx6xnnynmo&_nc_zt=23&_nc_ht=scontent.faqp7-1.fna&_nc_gid=obT4ieWzp7pvsFrFYljw_A&_nc_ss=7b2a8&oh=00_Af2-Zs7C6mpzrls_4m4srwSVAMy3aJ19NMUzgM9Y8y156w&oe=69F3086F'
+    imagen: 'https://atcgzeumujvvrdryjeay.supabase.co/storage/v1/object/public/images/kids.jpg'
   },
   {
     nombre: 'Jóvenes',

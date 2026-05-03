@@ -13,7 +13,7 @@
         <router-link to="/" class="flex items-center gap-3 group transition-all">
           <div class="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border-2 border-[#d4af37]/40 group-hover:border-[#d4af37] transition-all">
             <img 
-              src="https://scontent.faqp7-1.fna.fbcdn.net/v/t39.30808-6/658874329_1255634666750525_2894516775053994481_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeEbD8heeg0BtiJHZSiRulydSCUrvyLhcFRIJSu_IuFwVCjVyyYlFceDIPdUAIc8-Y9ZgAllxIizQ6cP4HLeV5Pj&_nc_ohc=OE-7c3ETKuAQ7kNvwEX9fd5&_nc_oc=AdrZVSQTm-bRhhaHqj960fNQ2QMcehJtnbmSbPFejbpLT0TcQSChPR3MyQzFO1cB3OM&_nc_zt=23&_nc_ht=scontent.faqp7-1.fna&_nc_gid=Bd-KJn2h5xMgPDINaP9vfw&_nc_ss=7b2a8&oh=00_Af312tVyoyVFGZRm7uPznCF6gKniixhRZ9N4iXhAp99O6w&oe=69F2D5E1" 
+              src="https://atcgzeumujvvrdryjeay.supabase.co/storage/v1/object/public/images/logo_reino.jpeg" 
               alt="Logo" 
               class="w-full h-full object-cover"
             />

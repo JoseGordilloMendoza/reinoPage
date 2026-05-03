@@ -4,7 +4,7 @@
     <!-- ═══════════ IMAGEN HERO (BRILLO EQUILIBRADO) ═══════════ -->
     <div class="absolute inset-0 z-0 overflow-hidden">
       <img 
-        src="https://scontent.faqp7-1.fna.fbcdn.net/v/t39.30808-6/605066509_1185366580444001_1002971058168768220_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHgnLUcBYV5pB12kGCcZL-KuPk43c4r6Ou4-Tjdzivo65vhZldXYxYdk6uC2u8_b-hiI0hE-knnKflW5yXTgZzo&_nc_ohc=RxBCNRGp4bgQ7kNvwGBS3Gc&_nc_oc=Adq9N_DCWcjrZzulPHtJpXNgMrVfNV0AL0yjLGyyIPgg-M7YNDzOOPuAamy-wQBlfbw&_nc_zt=23&_nc_ht=scontent.faqp7-1.fna&_nc_gid=90T9prLmTp7Xu91t3oqmMg&_nc_ss=7b2a8&oh=00_Af1sZUgPCzOM2EMI55n2UkHES_CNaPWvloRu3iBkb6ON2g&oe=69F336ED" 
+        src="https://atcgzeumujvvrdryjeay.supabase.co/storage/v1/object/public/images/reino_wallpaper.jpg" 
         class="w-full h-full object-cover transition-all duration-700 opacity-35"
         :style="{ 
           transform: `scale(${1.05 + scrollOffset * 0.00005})`,

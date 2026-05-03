@@ -29,8 +29,41 @@
             <input v-model="form.ubicacion" type="text" class="w-full bg-brand-surface-low border border-brand-outline-variant/50 rounded-[1rem] px-5 py-3 focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary outline-none transition-all">
           </div>
           <div>
-            <label class="block text-sm font-bold text-brand-on-surface-variant mb-2">URL de Imagen (Opcional)</label>
-            <input v-model="form.imagen_url" type="url" class="w-full bg-brand-surface-low border border-brand-outline-variant/50 rounded-[1rem] px-5 py-3 focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary outline-none transition-all" placeholder="https://...">
+            <label class="block text-sm font-bold text-brand-on-surface-variant mb-2">Imagen del Evento</label>
+            <div class="flex flex-col gap-4">
+              <!-- Preview si existe imagen_url -->
+              <div v-if="form.imagen_url" class="relative w-full h-40 rounded-[1rem] overflow-hidden border border-brand-outline-variant/30 group">
+                <img :src="form.imagen_url" class="w-full h-full object-cover" alt="Vista previa">
+                <button @click="form.imagen_url = ''" type="button" class="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+              </div>
+              
+              <!-- Input de Archivo -->
+              <div class="relative">
+                <input 
+                  type="file" 
+                  @change="handleImageUpload" 
+                  accept="image/*" 
+                  :disabled="uploading"
+                  class="hidden" 
+                  id="image-upload"
+                >
+                <label 
+                  for="image-upload" 
+                  class="flex items-center justify-center gap-3 w-full bg-brand-surface-low border-2 border-dashed border-brand-outline-variant/50 rounded-[1rem] px-5 py-6 hover:border-brand-primary/50 hover:bg-brand-primary/5 cursor-pointer transition-all text-brand-on-surface-variant font-medium"
+                >
+                  <svg v-if="!uploading" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <div v-else class="animate-spin rounded-full h-5 w-5 border-b-2 border-brand-primary"></div>
+                  {{ uploading ? 'Subiendo imagen...' : 'Click para subir imagen o arrastra' }}
+                </label>
+              </div>
+              
+              <div class="flex items-center gap-2 text-[10px] text-brand-on-surface-variant/60 font-medium px-2">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                <span>Formatos aceptados: JPG, PNG, WEBP. Máx 2MB.</span>
+              </div>
+            </div>
           </div>
           <div class="md:col-span-2">
             <label class="block text-sm font-bold text-brand-on-surface-variant mb-2">Descripción Completa</label>
@@ -92,10 +125,45 @@ const events = ref([])
 const loading = ref(true)
 const showForm = ref(false)
 const saving = ref(false)
+const uploading = ref(false)
 const editMode = ref(false)
 const selectedId = ref(null)
 
 const form = ref({ nombre: '', fecha_hora: '', ubicacion: '', descripcion: '', imagen_url: '' })
+
+const handleImageUpload = async (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+
+  // Validaciones básicas
+  if (file.size > 2 * 1024 * 1024) {
+    alert('La imagen es muy pesada (máximo 2MB)')
+    return
+  }
+
+  uploading.value = true
+  try {
+    const fileExt = file.name.split('.').pop()
+    const fileName = `${Math.random().toString(36).substring(2)}_${Date.now()}.${fileExt}`
+    const filePath = `events/${fileName}`
+
+    const { error: uploadError } = await supabase.storage
+      .from('images')
+      .upload(filePath, file)
+
+    if (uploadError) throw uploadError
+
+    const { data } = supabase.storage
+      .from('images')
+      .getPublicUrl(filePath)
+
+    form.value.imagen_url = data.publicUrl
+  } catch (error) {
+    alert('Error al subir imagen: ' + error.message)
+  } finally {
+    uploading.value = false
+  }
+}
 
 const resetForm = () => {
   form.value = { nombre: '', fecha_hora: '', ubicacion: '', descripcion: '', imagen_url: '' }
