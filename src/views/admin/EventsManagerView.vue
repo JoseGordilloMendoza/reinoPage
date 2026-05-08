@@ -148,13 +148,13 @@ const handleImageUpload = async (event) => {
     const filePath = `events/${fileName}`
 
     const { error: uploadError } = await supabase.storage
-      .from('images')
+      .from('events')
       .upload(filePath, file)
 
     if (uploadError) throw uploadError
 
     const { data } = supabase.storage
-      .from('images')
+      .from('events')
       .getPublicUrl(filePath)
 
     form.value.imagen_url = data.publicUrl

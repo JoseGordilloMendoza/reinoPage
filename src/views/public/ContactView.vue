@@ -34,7 +34,7 @@
               </div>
               <div>
                 <h3 class="text-2xl font-black text-white mb-2">Dirección</h3>
-                <p class="text-white/60 text-lg leading-relaxed font-medium">Urb. Ciudad Municipal Mz. J.<br/>Lt 13, Cerro Colorado<br/>Arequipa, Perú</p>
+                <p class="text-white/60 text-lg leading-relaxed font-medium">Asociación Jorge Chávez E5<br/>Cerro Colorado<br/>Arequipa, Perú</p>
                 <a href="https://maps.app.goo.gl/NhwaJeE9oQssqcgr6" target="_blank" class="inline-flex items-center gap-2 mt-6 text-[#d4af37] font-black text-sm uppercase tracking-widest hover:gap-4 transition-all group/link">
                   Google Maps 
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -110,8 +110,10 @@
               <label class="text-xs font-black text-[#d4af37] uppercase tracking-[0.3em] ml-4">¿Cuándo vienes?</label>
               <select v-model="form.cuando" class="block w-full rounded-2xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg appearance-none cursor-pointer">
                 <option value="" class="bg-[#0a0a0a]">Selecciona un día...</option>
-                <option value="proximo_domingo" class="bg-[#0a0a0a]">Próximo Domingo (10 AM)</option>
-                <option value="proximo_sabado" class="bg-[#0a0a0a]">Próximo Sábado (6 PM)</option>
+                <option value="proximo_domingo" class="bg-[#0a0a0a]">Próximo Domingo (4:15 PM)</option>
+                <option value="proximo_sabado_jovenes" class="bg-[#0a0a0a]">Próximo Sábado - Jóvenes (6:30 PM)</option>
+                <option value="proximo_sabado_ninos" class="bg-[#0a0a0a]">Próximo Sábado - Niños (3:30 PM)</option>
+                <option value="proximo_miercoles" class="bg-[#0a0a0a]">Próximo Miércoles - Estudio (6:30 PM)</option>
                 <option value="esta_semana" class="bg-[#0a0a0a]">Esta semana (flexible)</option>
               </select>
             </div>
@@ -150,9 +152,10 @@ const sending = ref(false)
 const sent = ref(false)
 
 const horarios = [
-  { nombre: 'Servicio Dominical', dia: 'Todos los domingos', hora: '10:00 AM' },
-  { nombre: 'Juventud', dia: 'Todos los sábados', hora: '06:00 PM' },
-  { nombre: 'Célula Familiar', dia: 'Miércoles', hora: '07:00 PM' }
+  { nombre: 'Servicio General', dia: 'Domingos', hora: '4:15 PM' },
+  { nombre: 'Jóvenes', dia: 'Sábados', hora: '6:30 PM' },
+  { nombre: 'Niños y Teens', dia: 'Sábados', hora: '3:30 PM' },
+  { nombre: 'Estudio Bíblico (Edifica2)', dia: 'Miércoles', hora: '6:30 PM' }
 ]
 
 const submitForm = async () => {

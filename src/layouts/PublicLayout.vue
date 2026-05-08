@@ -106,7 +106,7 @@
         </div>
         <div class="space-y-6">
           <p class="text-[#d4af37] font-black uppercase tracking-widest text-xs">Donde estamos</p>
-          <p class="text-white/60 font-bold leading-relaxed">Urb. Ciudad Municipal Mz. J Lt 13 <br/> Cerro Colorado, Arequipa</p>
+          <p class="text-white/60 font-bold leading-relaxed">Asociación Jorge Chávez E5 <br/> Cerro Colorado, Arequipa</p>
         </div>
       </div>
     </footer>

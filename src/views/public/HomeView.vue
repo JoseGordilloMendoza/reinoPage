@@ -49,6 +49,70 @@
         </div>
       </section>
 
+      <!-- SECCIÓN EVENTO ESPECIAL -->
+      <section v-if="eventoEspecial.activo" class="py-16 px-4 relative z-20 -mt-20 mb-10 reveal-up">
+        <div class="max-w-6xl mx-auto relative">
+          
+          <!-- CONTENEDOR TIPO MARCO/INVITACIÓN CON COLOR DINÁMICO -->
+          <div class="relative rounded-[3rem] p-[3px] shadow-2xl group transition-all duration-700 hover:scale-[1.01]"
+               :style="{ background: `linear-gradient(to bottom right, ${eventoEspecial.colorPrincipal}80, transparent, ${eventoEspecial.colorPrincipal}80)`, boxShadow: `0 30px 60px ${eventoEspecial.colorPrincipal}30` }">
+            
+            <!-- FONDO INTERNO OSCURO -->
+            <div class="relative rounded-[2.8rem] overflow-hidden bg-gradient-to-br from-[#121212] to-[#050505] w-full h-full">
+              
+              <!-- ORNAMENTOS (Flores/Adornos PNG con transparencia) -->
+              <img v-if="eventoEspecial.imagenOrnamento" :src="eventoEspecial.imagenOrnamento" 
+                   class="absolute -top-6 -left-6 w-48 h-48 md:w-64 md:h-64 object-contain opacity-90 pointer-events-none drop-shadow-2xl z-30 transform -rotate-3 group-hover:rotate-0 group-hover:scale-105 transition-all duration-1000 origin-center" />
+              
+              <img v-if="eventoEspecial.imagenOrnamento" :src="eventoEspecial.imagenOrnamento" 
+                   class="absolute -bottom-6 -right-6 w-48 h-48 md:w-64 md:h-64 object-contain opacity-90 pointer-events-none drop-shadow-2xl z-30 transform rotate-[175deg] group-hover:rotate-180 group-hover:scale-105 transition-all duration-1000 origin-center" />
+
+              <!-- BRILLOS DE FONDO -->
+              <div class="absolute inset-0 transition-colors duration-700" :style="{ backgroundColor: `${eventoEspecial.colorPrincipal}08` }"></div>
+              <div class="absolute -top-32 -right-32 w-96 h-96 blur-[120px] rounded-full" :style="{ backgroundColor: `${eventoEspecial.colorPrincipal}30` }"></div>
+              
+              <div class="grid md:grid-cols-5 items-stretch relative z-10">
+              
+              <!-- Contenido -->
+              <div class="md:col-span-3 p-10 md:p-14 flex flex-col justify-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-black uppercase tracking-widest w-fit"
+                     :style="{ backgroundColor: `${eventoEspecial.colorPrincipal}15`, borderColor: `${eventoEspecial.colorPrincipal}40`, color: eventoEspecial.colorPrincipal }">
+                  <span class="w-2 h-2 rounded-full animate-pulse" :style="{ backgroundColor: eventoEspecial.colorPrincipal }"></span>
+                  Evento Especial
+                </div>
+                
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter leading-tight drop-shadow-lg">
+                  {{ eventoEspecial.titulo }}
+                </h2>
+                
+                <p class="text-white/70 text-lg md:text-xl font-medium leading-relaxed max-w-lg">
+                  {{ eventoEspecial.descripcion }}
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-6 pt-4">
+                  <router-link :to="eventoEspecial.botonLink" 
+                    class="text-white font-black px-8 py-4 rounded-full transition-all shadow-lg hover:-translate-y-1"
+                    :style="{ backgroundColor: eventoEspecial.colorPrincipal, boxShadow: `0 10px 30px ${eventoEspecial.colorPrincipal}50` }">
+                    {{ eventoEspecial.botonTexto }}
+                  </router-link>
+                  <span class="text-white/60 font-black uppercase tracking-widest text-sm flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    {{ eventoEspecial.fecha }}
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Imagen Principal (Fotografía del evento) -->
+              <div class="hidden md:block md:col-span-2 relative min-h-[300px] border-l overflow-hidden" :style="{ borderColor: `${eventoEspecial.colorPrincipal}20` }">
+                <div class="absolute inset-0 bg-gradient-to-r from-[#121212] via-[#121212]/40 to-transparent z-10 pointer-events-none"></div>
+                <img :src="eventoEspecial.imagen" alt="Evento Especial" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2000ms] origin-center" />
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- SECCIÓN BENTO -->
       <section class="py-32 px-4 relative">
         <div class="max-w-7xl mx-auto">
@@ -149,6 +213,20 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import CelestialAtmosphere from '@/components/common/CelestialAtmosphere.vue'
 import SacredAtmosphere from '@/components/common/SacredAtmosphere.vue'
+
+const eventoEspecial = ref({
+  activo: true,
+  titulo: 'Feliz Día de la Madre',
+  fecha: 'Domingo, 10 de Mayo',
+  descripcion: 'Acompáñanos en un servicio especial dedicado a honrar, celebrar y bendecir a todas las madres de nuestra casa.',
+  imagen: 'https://atcgzeumujvvrdryjeay.supabase.co/storage/v1/object/public/images/Day.jpeg',
+  imagenOrnamento: 'https://atcgzeumujvvrdryjeay.supabase.co/storage/v1/object/public/images/flowersBorder.webp',
+  botonTexto: 'Planificar Visita',
+  botonLink: '/contacto',
+  // Color temático (Ej: '#ec4899' para el Día de la Madre, '#ef4444' para Navidad, etc.)
+  colorPrincipal: '#FF99EF' 
+})
+
 
 const scrollOffset = ref(0)
 
