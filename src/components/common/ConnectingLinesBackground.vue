@@ -1,14 +1,14 @@
 <template>
-  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#050505]">
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0c0a06]">
     <!-- Fondo base oscuro -->
-    <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#050506] to-[#0a0c10]"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0f0b06] via-[#0c0a06] to-[#0f0b06]"></div>
     
     <!-- Canvas para la Red de Conexión -->
-    <canvas ref="canvasRef" class="w-full h-full block opacity-40"></canvas>
+    <canvas ref="canvasRef" class="w-full h-full block opacity-55"></canvas>
 
     <!-- Filtros de atmósfera -->
-    <div class="absolute inset-0 bg-black/20 z-[1]"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.7)_100%)] z-[2]"></div>
+    <div class="absolute inset-0 bg-black/10 z-[1]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.5)_100%)] z-[2]"></div>
     
     <!-- Grano Premium -->
     <div class="absolute inset-0 opacity-[0.05] contrast-125 pointer-events-none z-[3]" 
@@ -27,7 +27,7 @@ const initNetwork = () => {
   const canvas = canvasRef.value
   const ctx = canvas.getContext('2d')
   let particles = []
-  const particleCount = 60
+  const particleCount = 45
   
   const resize = () => {
     canvas.width = window.innerWidth
@@ -38,9 +38,9 @@ const initNetwork = () => {
     constructor() {
       this.x = Math.random() * canvas.width
       this.y = Math.random() * canvas.height
-      this.vx = (Math.random() - 0.5) * 0.5
-      this.vy = (Math.random() - 0.5) * 0.5
-      this.radius = Math.random() * 2 + 1
+      this.vx = (Math.random() - 0.5) * 0.3
+      this.vy = (Math.random() - 0.5) * 0.3
+      this.radius = Math.random() * 1.3 + 1.5
     }
 
     update() {
@@ -54,7 +54,7 @@ const initNetwork = () => {
     draw() {
       ctx.beginPath()
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2)
-      ctx.fillStyle = '#d4af37'
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.7)'
       ctx.fill()
     }
   }
@@ -73,12 +73,12 @@ const initNetwork = () => {
         const dy = particles[i].y - particles[j].y
         const distance = Math.sqrt(dx * dx + dy * dy)
 
-        if (distance < 150) {
+        if (distance < 130) {
           ctx.beginPath()
           ctx.moveTo(particles[i].x, particles[i].y)
           ctx.lineTo(particles[j].x, particles[j].y)
-          ctx.strokeStyle = `rgba(212, 175, 55, ${1 - distance / 150})`
-          ctx.lineWidth = 2
+          ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - distance / 130) * 0.45})`
+          ctx.lineWidth = 1
           ctx.stroke()
         }
       }

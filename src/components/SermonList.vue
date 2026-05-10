@@ -3,7 +3,7 @@
 
     <!-- ═══ ENCABEZADO CON AISLAMIENTO ═══ -->
     <div class="text-center max-w-4xl mx-auto space-y-8 mb-20 relative">
-      <div class="absolute inset-0 bg-[#0a0a0f]/50 blur-[80px] -z-10 rounded-full scale-150"></div>
+      <div class="absolute inset-0 bg-[#0c0a06]/50 blur-[80px] -z-10 rounded-full scale-150"></div>
 
       <div class="inline-flex items-center bg-white/5 backdrop-blur-md px-6 py-2.5 rounded-full border border-[#d4af37]/25 shadow-[0_0_30px_rgba(212,175,55,0.1)] mb-2">
         
@@ -64,8 +64,8 @@
                 <svg class="w-20 h-20 text-[#d4af37]/15" fill="currentColor" viewBox="0 0 20 20"><path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"/></svg>
               </div>
               <!-- Gradiente lateral oscuro -->
-              <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0a0a0f]/90 hidden md:block"></div>
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent md:hidden"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0c0a06]/90 hidden md:block"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c0a06] via-transparent to-transparent md:hidden"></div>
               <!-- Botón play grande -->
               <div class="absolute inset-0 flex items-center justify-center">
                 <div class="w-20 h-20 rounded-full bg-[#d4af37]/80 backdrop-blur-sm flex items-center justify-center shadow-[0_0_60px_rgba(212,175,55,0.4)] opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-100 scale-75">
@@ -135,7 +135,7 @@
               </div>
 
               <!-- Overlay gradiente inferior -->
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/30 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c0a06] via-[#0c0a06]/30 to-transparent"></div>
 
               <!-- Botón play flotante -->
               <div class="absolute inset-0 flex items-center justify-center">

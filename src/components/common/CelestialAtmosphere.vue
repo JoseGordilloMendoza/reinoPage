@@ -13,8 +13,8 @@ const stars = []
 const bokehs = []
 
 // Configuración
-const STAR_COUNT = 150
-const BOKEH_COUNT = 15
+const STAR_COUNT = 80
+const BOKEH_COUNT = 10
 const GOLD_PALETTE = ['#ffd700', '#d4af37', '#f3e5ab', '#ffffff']
 
 class Star {
@@ -35,7 +35,7 @@ class Star {
   draw(ctx) {
     ctx.beginPath()
     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
-    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`
+    ctx.fillStyle = `rgba(255, 248, 235, ${this.opacity})`
     ctx.fill()
   }
 

@@ -6,12 +6,12 @@
     ═══════════════════════════════════════ -->
     <header class="fixed top-0 left-0 right-0 z-50 flex justify-center p-3 md:p-4 pointer-events-none">
       <nav 
-        class="floating-nav pointer-events-auto bg-[#141414] border border-[#d4af37]/30 rounded-full md:rounded-2xl px-6 md:px-10 py-3 md:py-4 flex items-center justify-between gap-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500 max-w-7xl w-full"
+        class="floating-nav pointer-events-auto bg-[#141414] border border-white/[0.08] rounded-full md:rounded-2xl px-6 md:px-10 py-3 md:py-4 flex items-center justify-between gap-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-all duration-500 max-w-7xl w-full"
         :class="{ 'nav-shrunk': scrollOffset > 50 }"
       >
         <!-- Logo -->
         <router-link to="/" class="flex items-center gap-3 group transition-all">
-          <div class="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border-2 border-[#d4af37]/40 group-hover:border-[#d4af37] transition-all">
+          <div class="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border border-white/20 group-hover:border-white/40 transition-all">
             <img 
               src="https://atcgzeumujvvrdryjeay.supabase.co/storage/v1/object/public/images/logo_reino.jpeg" 
               alt="Logo" 
@@ -29,7 +29,7 @@
             v-for="link in navLinks" 
             :key="link.to" 
             :to="link.to"
-            class="nav-link px-4 py-2 text-base lg:text-lg font-black text-white/70 hover:text-white transition-all relative z-10"
+            class="nav-link px-4 py-2 text-base lg:text-lg font-semibold text-white/60 hover:text-white transition-all relative z-10"
             active-class="nav-link-active"
           >
             {{ link.label }}
@@ -84,7 +84,7 @@
       </router-view>
     </main>
 
-    <WhatsAppButton />
+    <!-- <WhatsAppButton /> --> <!-- TODO: activar cuando haya número de contacto confirmado -->
     <FloatingPlayer />
 
     <!-- FOOTER (SÓLIDO) -->
@@ -157,8 +157,8 @@ const navLinks = [
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   gap: 2rem;
-  background: #000;
-  border-color: rgba(212, 175, 55, 0.5);
+  background: #0c0a06;
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .nav-shrunk .nav-link {

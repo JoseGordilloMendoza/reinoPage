@@ -1,11 +1,11 @@
 <template>
-  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#050505]">
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0c0a06]">
     <!-- Fondo base oscuro -->
     <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#050505] to-[#1a1508]"></div>
     
     <!-- Contenedor de Hojas -->
     <div class="leaves-container absolute inset-0">
-      <div v-for="n in 70" :key="n" class="leaf" :style="generateLeafStyle(n)">
+      <div v-for="n in 40" :key="n" class="leaf" :style="generateLeafStyle(n)">
         <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full opacity-40">
           <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z" />
         </svg>
@@ -13,8 +13,8 @@
     </div>
 
     <!-- Filtros de atmósfera -->
-    <div class="absolute inset-0 bg-black/20 z-[1]"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.6)_100%)] z-[2]"></div>
+    <div class="absolute inset-0 bg-black/15 z-[1]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.5)_100%)] z-[2]"></div>
     
     <!-- Grano Premium -->
     <div class="absolute inset-0 opacity-[0.05] contrast-150 pointer-events-none z-[3]" 
@@ -25,7 +25,7 @@
 
 <script setup>
 const generateLeafStyle = (n) => {
-  const total = 70
+  const total = 40
   const size = Math.random() * 50 + 40 // 40px a 90px
   
   // Distribución forzada por índice

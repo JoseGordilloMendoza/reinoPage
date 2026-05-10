@@ -27,7 +27,7 @@
         <div class="lg:col-span-2 space-y-6 flex flex-col">
           
           <!-- Dirección -->
-          <div class="group bg-white/[0.03] backdrop-blur-3xl p-10 rounded-[3rem] border border-white/10 shadow-2xl hover:border-[#d4af37]/30 transition-all duration-500 flex-grow">
+          <div class="group bg-white/[0.03] backdrop-blur-3xl p-10 rounded-3xl border border-white/[0.07] shadow-2xl hover:bg-white/[0.05] transition-all duration-500 flex-grow">
             <div class="flex items-start gap-6">
               <div class="w-16 h-16 bg-[#d4af37]/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                 <svg class="w-8 h-8 text-[#d4af37]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
@@ -44,7 +44,7 @@
           </div>
 
           <!-- Horarios -->
-          <div class="group bg-white/[0.03] backdrop-blur-3xl p-10 rounded-[3rem] border border-white/10 shadow-2xl hover:border-[#d4af37]/30 transition-all duration-500">
+          <div class="group bg-white/[0.03] backdrop-blur-3xl p-10 rounded-3xl border border-white/[0.07] shadow-2xl hover:bg-white/[0.05] transition-all duration-500">
             <div class="flex items-center gap-4 mb-8">
               <div class="w-14 h-14 bg-[#d4af37]/10 rounded-2xl flex items-center justify-center flex-shrink-0">
                 <svg class="w-7 h-7 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -52,7 +52,7 @@
               <h3 class="text-2xl font-black text-white">Horarios</h3>
             </div>
             <div class="space-y-4">
-              <div v-for="(h, i) in horarios" :key="i" class="flex justify-between items-center p-5 rounded-2xl bg-white/5 border border-white/5 group-hover:border-[#d4af37]/10 transition-all">
+              <div v-for="(h, i) in horarios" :key="i" class="flex justify-between items-center p-5 rounded-xl bg-white/[0.04] border border-white/[0.05] transition-all">
                 <div>
                   <p class="font-black text-white text-base">{{ h.nombre }}</p>
                   <p class="text-xs text-white/40 font-bold uppercase tracking-widest mt-1">{{ h.dia }}</p>
@@ -67,7 +67,7 @@
 
         <!-- Columna Mapa (MAPA EN BLANCO/ORIGINAL) -->
         <div class="lg:col-span-3">
-          <div class="relative h-full min-h-[500px] rounded-[3.5rem] overflow-hidden border border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] bg-white">
+          <div class="relative h-full min-h-[500px] rounded-3xl overflow-hidden border border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] bg-white">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3828.980566511933!2d-71.5483033!3d-16.3239372!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x914249003c8a7abf%3A0x47371039e83998e1!2sREINO%20CHURCH!5e0!3m2!1ses!2spe!4v1777076953730!5m2!1ses!2spe"
               width="100%"
@@ -82,7 +82,7 @@
       </div>
 
       <!-- FORMULARIO DE PLANIFICACIÓN -->
-      <div class="relative group bg-white/[0.03] backdrop-blur-3xl p-10 md:p-20 rounded-[4rem] border border-white/10 shadow-2xl overflow-hidden">
+      <div class="relative group bg-white/[0.03] backdrop-blur-3xl p-10 md:p-20 rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
         <div class="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/10 blur-[150px] -mr-48 -mt-48"></div>
         
         <div class="max-w-3xl mx-auto relative z-10">
@@ -98,17 +98,17 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-3">
                 <label class="text-xs font-black text-[#d4af37] uppercase tracking-[0.3em] ml-4">Nombre Completo</label>
-                <input v-model="form.nombre" type="text" required placeholder="Tu nombre..." class="block w-full rounded-2xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg">
+                <input v-model="form.nombre" type="text" required placeholder="Tu nombre..." class="block w-full rounded-xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg">
               </div>
               <div class="space-y-3">
                 <label class="text-xs font-black text-[#d4af37] uppercase tracking-[0.3em] ml-4">WhatsApp</label>
-                <input v-model="form.whatsapp" type="tel" placeholder="+51 999..." class="block w-full rounded-2xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg">
+                <input v-model="form.whatsapp" type="tel" placeholder="+51 999..." class="block w-full rounded-xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg">
               </div>
             </div>
 
             <div class="space-y-3">
               <label class="text-xs font-black text-[#d4af37] uppercase tracking-[0.3em] ml-4">¿Cuándo vienes?</label>
-              <select v-model="form.cuando" class="block w-full rounded-2xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg appearance-none cursor-pointer">
+              <select v-model="form.cuando" class="block w-full rounded-xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg appearance-none cursor-pointer">
                 <option value="" class="bg-[#0a0a0a]">Selecciona un día...</option>
                 <option value="proximo_domingo" class="bg-[#0a0a0a]">Próximo Domingo (4:15 PM)</option>
                 <option value="proximo_sabado_jovenes" class="bg-[#0a0a0a]">Próximo Sábado - Jóvenes (6:30 PM)</option>
@@ -120,7 +120,7 @@
 
             <div class="space-y-3">
               <label class="text-xs font-black text-[#d4af37] uppercase tracking-[0.3em] ml-4">Mensaje (Opcional)</label>
-              <textarea v-model="form.mensaje" rows="4" placeholder="¿Quieres que oremos por algo?" class="block w-full rounded-2xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg resize-none"></textarea>
+              <textarea v-model="form.mensaje" rows="4" placeholder="¿Quieres que oremos por algo?" class="block w-full rounded-xl bg-white/5 border border-white/10 px-8 py-5 outline-none focus:border-[#d4af37] focus:bg-white/[0.08] transition-all text-white font-bold text-lg resize-none"></textarea>
             </div>
 
             <button

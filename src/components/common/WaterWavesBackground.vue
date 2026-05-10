@@ -1,10 +1,10 @@
 <template>
-  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#050505]">
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0c0a06]">
     <!-- Fondo base con gradiente acuático profundo -->
-    <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#050c14] to-[#0a0a0a]"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0f0b06] via-[#0c0a06] to-[#0f0b06]"></div>
     
     <!-- Ondas de Agua (SVG Animado) -->
-    <div class="waves-container absolute inset-0 opacity-30">
+    <div class="waves-container absolute inset-0 opacity-45">
       <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
       viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
         <defs>
@@ -23,8 +23,8 @@
     <div class="caustics absolute inset-0 opacity-20"></div>
 
     <!-- Filtros de atmósfera -->
-    <div class="absolute inset-0 bg-black/20 z-[1]"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.6)_100%)] z-[2]"></div>
+    <div class="absolute inset-0 bg-black/15 z-[1]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.5)_100%)] z-[2]"></div>
   </div>
 </template>
 
